@@ -26,13 +26,13 @@ jobs:
 
       - name: Install dependencies & Build Vite
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Setup Capacitor & Android
         run: |
           if [ ! -d "android" ]; then
-            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
             npx cap init "MyApp" "com.myapp.app" --web-dir dist
             npx cap add android
           fi
@@ -49,4 +49,4 @@ jobs:
         with:
           name: vite-app-debug
           path: android/app/build/outputs/apk/debug/*.apk
-
+          
