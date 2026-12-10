@@ -1,4 +1,4 @@
-      - name: Build debug APK
+            - name: Build debug APK
         run: |
           cd android
           cat << 'EOF' >> build.gradle
