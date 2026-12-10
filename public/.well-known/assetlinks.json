@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.pxlgram.twa",
+        "sha256_cert_fingerprints": ["D9:6C:41:24:8B:EE:5E:2B:A3:54:8E:05:80:20:3F:4E:CF:BD:3C:8A:CE:B3:B3:59:7A:9D:CB:98:3E:60:B9:32"]
+      }
+    }]
