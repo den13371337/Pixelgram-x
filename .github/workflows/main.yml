@@ -1,18 +1,33 @@
-            - name: Build debug APK
-        run: |
-          cd android
-          cat << 'EOF' >> build.gradle
+name: Build Android APK
 
-          subprojects {
-            configurations.all {
-              resolutionStrategy {
-                force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
-                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24'
-                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
-              }
-            }
-          }
-          EOF
-          chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch: # Дозволяє запускати збірку вручну кнопкою
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Завантаження коду
+        uses: actions/checkout@v4
+
+      - name: Налаштування Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Права на запуск Gradle
+        run: chmod +x gradlew
+
+      - name: Збірка Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Збереження APK в Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
           
