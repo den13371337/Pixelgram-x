@@ -1,50 +1,18 @@
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Install dependencies and build web app
-        run: |
-          npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-          npm run build
-
-      - name: Init and sync Capacitor Android
-        run: |
-          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init PixelgramX com.den13371337.pixelgramx --web-dir=dist || true
-          npx cap add android || true
-          npx cap sync android
-
       - name: Build debug APK
         run: |
           cd android
+          cat << 'EOF' >> build.gradle
+
+          subprojects {
+            configurations.all {
+              resolutionStrategy {
+                force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24'
+                force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
+              }
+            }
+          }
+          EOF
           chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: pixelgram-x-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      
+          ./gradlew assembleDebug --stacktrace
+          
